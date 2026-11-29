@@ -19,7 +19,7 @@
   --error: #ffb000;   /* ordinary errors (failed upload, bad file): 10.64:1 on void */
   --glow: 0 0 8px rgba(127,255,0,0.5);
   --cut: 12px;
-  --ease: 120ms ease-out;
+  --ease: 150ms ease-out;
   --f-sign: Oswald, "Barlow Condensed", "Arial Narrow", sans-serif;
   --f-mono: "Share Tech Mono", "JetBrains Mono", ui-monospace, monospace;
   --f-body: Barlow, system-ui, sans-serif;
@@ -36,7 +36,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
 .intro h1 { font: 700 28px/1.1 var(--f-sign); letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin: 0; }
 .intro p { margin: 4px 0 0; color: var(--steel-300); max-width: 62ch; font-size: 15px; }
-.switch-label { font: 12px/1 var(--f-mono); color: var(--steel-300); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+.switch-label { font: 12px/1 var(--f-mono); color: var(--steel-300); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
 .switch { display: flex; border: 1px solid var(--steel-500); }
 .switch button { font: 500 15px/1 var(--f-sign); letter-spacing: .06em; text-transform: uppercase; min-height: 48px; padding: 0 16px;
   background: transparent; color: var(--fog); border: 0; border-right: 1px solid var(--steel-500); cursor: pointer; }
@@ -60,13 +60,14 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .bezel[data-state="idle"]  [data-show]:not([data-show~="idle"]),
 .bezel[data-state="run"]   [data-show]:not([data-show~="run"]),
 .bezel[data-state="hold"]  [data-show]:not([data-show~="hold"]),
-.bezel[data-state="alarm"] [data-show]:not([data-show~="alarm"]) { display: none !important; }
+.bezel[data-state="alarm"] [data-show]:not([data-show~="alarm"]),
+.bezel[data-state="nofile"] [data-show]:not([data-show~="nofile"]) { display: none !important; }
 
 /* header */
-.hdr { display: flex; align-items: center; gap: 12px; padding: 0 6px 0 16px; border-bottom: 1px solid var(--steel-900); min-width: 0; }
+.hdr { display: flex; align-items: center; gap: 12px; padding: 0 8px 0 16px; border-bottom: 1px solid var(--steel-900); min-width: 0; }
 .brand { font: 700 20px/1 var(--f-sign); letter-spacing: .06em; text-transform: uppercase; color: var(--fog); white-space: nowrap; }
 .brand b { color: var(--accent); font-weight: 700; }
-.badge { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border: 1px solid var(--accent); color: var(--accent);
+.badge { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 16px; border: 1px solid var(--accent); color: var(--accent);
   font: 700 20px/1 var(--f-sign); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
 .badge i { width: 10px; height: 10px; background: currentColor; display: block; }
 [data-state="run"] .badge { background: var(--accent); color: var(--void); box-shadow: var(--glow); }
@@ -74,15 +75,15 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 [data-state="hold"] .badge i { animation: pulse 1s ease-in-out infinite; }
 [data-state="alarm"] .badge { background: var(--safety); border-color: var(--safety); color: var(--void); }
 @keyframes pulse { 50% { opacity: .15; } }
-.hprog { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.hprog .bar { width: 96px; height: 6px; background: var(--steel-900); flex: none; }
+.hprog { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.hprog .bar { width: 96px; height: 8px; background: var(--steel-900); flex: none; }
 .hprog .bar i { display: block; height: 100%; width: 0; background: var(--accent); }
 .hprog .pct { font: 18px/1 var(--f-mono); color: var(--fog); }
 .hprog .hfile { font: 14px/1.4 var(--f-mono); color: var(--steel-300); max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hdr .sp { flex: 1; }
 .conn { display: grid; place-items: center; width: 36px; height: 48px; color: var(--accent); }
 .hbtn { min-width: 48px; height: 48px; display: grid; place-items: center; padding: 0; background: none; border: 1px solid transparent; color: var(--steel-300); }
-.hbtn.rst { font: 500 15px/1 var(--f-sign); letter-spacing: .08em; color: var(--fog); border-color: var(--steel-500); padding: 0 14px; margin-right: 6px; }
+.hbtn.rst { font: 500 15px/1 var(--f-sign); letter-spacing: .08em; text-transform: uppercase; color: var(--fog); border-color: var(--steel-500); padding: 0 16px; margin-right: 8px; }
 
 /* body grid: two equal columns, as in FigUI's landscape tablet shell */
 .main { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; min-height: 0; }
@@ -91,28 +92,28 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* cut-corner panel: the outer layer is the 1px frame, the inner layer the surface */
 .panel { --edge: var(--steel-900); background: var(--edge); padding: 1px; flex-shrink: 0;
   clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); }
-.panel > .in { background: var(--asphalt); height: 100%;
+.panel > .in { background: var(--void); height: 100%;
   clip-path: polygon(calc(var(--cut) - .4px) 0, 100% 0, 100% calc(100% - var(--cut) + .4px), calc(100% - var(--cut) + .4px) 100%, 0 100%, 0 calc(var(--cut) - .4px)); }
-.ph { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; padding: 4px 8px 4px 20px; border-bottom: 1px solid var(--steel-900); }
+.ph { background: var(--asphalt); display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 4px 8px 4px 20px; border-bottom: 1px solid var(--steel-900); }
 .ph h2, .jt { margin: 0; font: 700 18px/1 var(--f-sign); letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
 .phr { display: flex; gap: 8px; }
 .seg { display: flex; border: 1px solid var(--steel-500); }
 .seg button { height: 48px; min-width: 76px; padding: 0 12px; background: none; border: 0; color: var(--steel-300); font: 16px/1 var(--f-mono); }
 .seg button + button { border-left: 1px solid var(--steel-900); }
 .seg button[aria-pressed="true"] { background: var(--elevated); color: var(--fog); box-shadow: inset 0 -3px 0 var(--accent); }
-.wcs { height: 50px; display: flex; align-items: center; gap: 6px; padding: 0 10px 0 14px; background: none; border: 1px solid var(--steel-500); color: var(--fog); font: 16px/1 var(--f-mono); }
+.wcs { height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 16px; background: none; border: 1px solid var(--steel-500); color: var(--fog); font: 16px/1 var(--f-mono); }
 
 /* DRO */
-.dro { display: grid; grid-template-columns: 32px minmax(0, 1fr) repeat(3, 56px); column-gap: 8px; row-gap: 4px; align-items: center; padding: 6px 12px 6px 20px; }
+.dro { display: grid; grid-template-columns: 32px minmax(0, 1fr) repeat(3, 52px); column-gap: 8px; row-gap: 4px; align-items: center; padding: 4px 12px 4px 20px; }
 .bezel[data-state="run"] .dro, .bezel[data-state="hold"] .dro { grid-template-columns: 32px minmax(0, 1fr); }
 .ax { font: 700 26px/1 var(--f-sign); color: var(--accent); }
-.num { height: 48px; padding: 0 4px; background: none; border: 0; text-align: right; color: var(--fog);
-  font: 48px/48px var(--f-mono); letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.k { height: 48px; display: flex; align-items: center; justify-content: center; gap: 2px; padding: 0; border: 1px solid var(--steel-500);
-  background: var(--asphalt); color: var(--steel-300); font: 18px/1 var(--f-mono); }
+.num { height: 52px; padding: 0 4px; background: none; border: 0; text-align: right; color: var(--fog);
+  font: 48px/52px var(--f-mono); letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.k { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--steel-500);
+  background: var(--asphalt); color: var(--fog); font: 500 14px/1 var(--f-sign); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
 .big { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 4px 12px 8px 20px; }
 .big .wide { grid-column: 1 / -1; }
-.btn { height: 56px; display: flex; gap: 10px; align-items: center; justify-content: center; padding: 0 14px; min-width: 0;
+.btn { height: 56px; display: flex; gap: 8px; align-items: center; justify-content: center; padding: 0 16px; min-width: 0;
   border: 1px solid var(--steel-500); background: var(--asphalt); color: var(--fog);
   font: 500 18px/1 var(--f-sign); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
 .btn.pri { background: var(--accent); border-color: var(--accent); color: var(--void); font-weight: 700; }
@@ -125,69 +126,71 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .btn.pri:focus-visible, .btn.caution:focus-visible { outline-color: var(--fog); }
 
 /* alarm block (FigUI shows it in the Position panel) */
-.alarm { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; margin: 0 12px 8px 20px; padding: 6px 6px 6px 12px;
+.alarm { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; margin: 0 12px 8px 20px; padding: 8px 8px 8px 12px;
   border: 1px solid var(--safety); background: var(--void); }
 .alarm b { display: flex; align-items: center; gap: 8px; font: 700 16px/1.2 var(--f-sign); letter-spacing: .06em; text-transform: uppercase; color: var(--safety); }
 .alarm span { display: block; margin-top: 2px; font: 15px/1.3 var(--f-body); color: var(--fog); }
 .alarm .btn { height: 48px; }
 
 /* feed and router readout */
-.fs { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 0 12px 0 20px; border-top: 1px solid var(--steel-900); }
+.fs { background: var(--asphalt); display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 0 12px 0 20px; border-top: 1px solid var(--steel-900); }
 .fs > div { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
 .lbl { font: 500 14px/1 var(--f-sign); letter-spacing: .08em; text-transform: uppercase; color: var(--steel-300); }
 .fs .v { font: 400 26px/1 var(--f-mono); color: var(--fog); }
 .u { font: 14px/1 var(--f-mono); color: var(--steel-300); }
 .fs .meas { font: 400 32px/1 var(--f-mono); color: var(--fog); letter-spacing: .04em; }
-.ns { align-self: center; font: 12px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--steel-300); border: 1px solid var(--steel-500); padding: 4px 6px; }
-.set b { font: 400 22px/1 var(--f-mono); color: var(--fog); margin-left: 6px; }
+.ns { align-self: center; font: 12px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--steel-300); border: 1px solid var(--steel-500); padding: 4px 8px; }
+.set b { font: 400 22px/1 var(--f-mono); color: var(--fog); margin-left: 8px; }
 
 /* jog */
 .jogp { flex: 1 1 auto; min-height: 0; }
-.jog { display: grid; grid-template-rows: 49px minmax(0, 1fr) 49px; }
-.steps { display: grid; grid-template-columns: 76px repeat(5, 1fr); border-bottom: 1px solid var(--steel-900); }
+.jog { display: grid; grid-template-rows: 48px minmax(0, 1fr) 48px; }
+.steps { background: var(--asphalt); display: grid; grid-template-columns: 76px repeat(5, 1fr); border-bottom: 1px solid var(--steel-900); }
 .jt { align-self: center; padding-left: 20px; font-size: 16px; }
 .steps button { height: 100%; background: none; border: 0; border-left: 1px solid var(--steel-900); color: var(--fog); font: 18px/1 var(--f-mono); }
 .steps button:last-child { font: 500 16px/1 var(--f-sign); letter-spacing: .06em; text-transform: uppercase; }
 .steps button[aria-pressed="true"] { background: var(--accent); color: var(--void); }
 .steps button[aria-pressed="true"]:focus-visible { outline-color: var(--void); }
 .jogbody { position: relative; min-height: 0; display: flex; container-type: size; }
-.cluster { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 6px;
-  width: 100%; max-width: 500px; margin: 0 auto; padding: 6px 12px; transition: opacity var(--ease); }
+.cluster { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 8px;
+  width: 100%; max-width: 500px; margin: 0 auto; padding: 8px 12px; transition: opacity var(--ease); }
 .jk { min-height: 0; padding: 0; overflow: hidden; border: 1px solid var(--steel-500); background: var(--elevated); color: var(--fog);
   font: 700 22px/1 var(--f-sign); font-size: clamp(14px, 13cqmin, 22px); letter-spacing: .04em; display: grid; place-items: center; }
 .jk:active:not(:disabled) { background: var(--accent); color: var(--void); }
-.jk.fine { font: 500 15px/1 var(--f-sign); font-size: clamp(11px, 9cqmin, 15px); letter-spacing: .08em; text-transform: uppercase; color: var(--steel-300); background: var(--asphalt); }
+.jk.fine { font: 500 15px/1 var(--f-sign); font-size: clamp(12px, 9cqmin, 15px); letter-spacing: .08em; text-transform: uppercase; color: var(--steel-300); background: var(--asphalt); }
 .jk.stop { border: 2px solid var(--safety); background: var(--asphalt); }
 .jk.stop i { width: clamp(12px, 13cqmin, 22px); aspect-ratio: 1; background: var(--safety); display: block; }
 .jogbody.locked .cluster { opacity: .4; }
 .jogbody.locked .jk.stop { visibility: hidden; }
-.lock { display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); align-items: center; gap: 10px; padding: 10px 16px;
+/* in Alarm the alarm block takes the room; the locked keys hide and only the lock label shows */
+.bezel[data-state="alarm"] .cluster { visibility: hidden; }
+.lock { display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); align-items: center; gap: 8px; padding: 12px 16px;
   background: var(--void); border: 1px solid var(--steel-500); color: var(--fog); font: 500 17px/1 var(--f-sign); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
 .jogbody.locked .lock { display: flex; }
-.feeds { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--steel-900); }
-.feeds button { display: flex; align-items: baseline; justify-content: center; gap: 10px; background: none; border: 0; padding: 0 12px; white-space: nowrap; }
+.feeds { background: var(--asphalt); display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--steel-900); }
+.feeds button { display: flex; align-items: baseline; justify-content: center; gap: 8px; background: none; border: 0; padding: 0 12px; white-space: nowrap; }
 .feeds button + button { border-left: 1px solid var(--steel-900); }
 .feeds b { font: 400 20px/1 var(--f-mono); color: var(--fog); }
 
 /* right column: FigUI's landscape accordion */
 .vis { flex: 1 1 auto; min-height: 0; }
 .vis > .in { display: flex; flex-direction: column; min-height: 0; }
-.tabbar { display: flex; height: 56px; flex: none; border-bottom: 1px solid var(--steel-900); padding-left: 10px; }
+.tabbar { background: var(--asphalt); display: flex; height: 56px; flex: none; border-bottom: 1px solid var(--steel-900); padding-left: 8px; }
 .tabs { display: flex; flex: 1; min-width: 0; }
-.tabs button { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0 4px;
+.tabs button { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0 4px;
   background: none; border: 0; color: var(--steel-300); font: 500 15px/1 var(--f-sign); letter-spacing: .06em; text-transform: uppercase; }
 .tabs button svg.i { width: 18px; height: 18px; }
 .tabs button[aria-selected="true"] { color: var(--accent); text-shadow: var(--glow); box-shadow: inset 0 -2px 0 var(--accent); }
-.more { flex: 0 0 48px; display: grid; place-items: center; background: none; border: 0; border-left: 1px solid var(--steel-900); color: var(--steel-300); }
+.more { flex: 0 0 56px; display: grid; place-items: center; background: none; border: 0; border-left: 1px solid var(--steel-900); color: var(--steel-300); }
 .viewer { position: relative; flex: 1 1 auto; min-height: 0; margin: 12px 12px 0; border: 1px solid var(--steel-900); background: var(--void); }
 .viewer canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.vtools { position: absolute; top: 8px; right: 8px; display: flex; gap: 6px; }
-.vtools button { height: 48px; min-width: 48px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 12px; background: var(--asphalt); border: 1px solid var(--steel-500);
+.vtools { position: absolute; top: 8px; right: 8px; display: flex; gap: 8px; }
+.vtools button { height: 48px; min-width: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px; background: var(--asphalt); border: 1px solid var(--steel-500);
   color: var(--steel-300); font: 14px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; }
 .vtools button[aria-pressed="true"] { color: var(--fog); box-shadow: inset 0 -3px 0 var(--accent); }
 .vtools svg.i { width: 16px; height: 16px; }
-.legend { position: absolute; bottom: 10px; right: 12px; display: flex; gap: 16px; font: 13px/1 var(--f-mono); color: var(--steel-300); }
-.legend i { display: inline-block; width: 18px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 6px; }
+.legend { position: absolute; bottom: 12px; right: 12px; display: flex; gap: 16px; font: 13px/1 var(--f-mono); color: var(--steel-300); }
+.legend i { display: inline-block; width: 16px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 8px; }
 .legend .lr { border-color: var(--steel-500); border-top-style: dashed; }
 .legend .lc { border-color: var(--accent); }
 .legend .ld { border-color: var(--fog); }
@@ -196,15 +199,34 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .jobrow .btn.pri { flex-grow: 1.6; }
 .jobrow svg.i { width: 22px; height: 22px; }
 .file { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 40px; padding: 0 12px; font: 15px/1 var(--f-mono); color: var(--fog); }
-.coll .collh { width: 100%; height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px 0 20px; background: none; border: 0;
+.coll .collh { background: var(--asphalt) !important; width: 100%; height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px 0 20px; background: none; border: 0;
   color: var(--steel-300); font: 700 17px/1 var(--f-sign); letter-spacing: .04em; text-transform: uppercase; }
 
+/* tooltip: shown on keyboard focus or a long press (touchscreens have no hover) */
+.tip { position: absolute; z-index: 30; pointer-events: none; padding: 8px 12px; background: var(--void); border: 1px solid var(--steel-500);
+  color: var(--fog); font: 500 15px/1 var(--f-sign); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; opacity: 0; transition: opacity var(--ease); }
+.tip.on { opacity: 1; }
+/* confirmation for actions that reset the controller */
+.scrim { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; background: rgba(11,13,12,.8); }
+.scrim[hidden] { display: none; }
+.dlg { width: 560px; background: var(--asphalt); border: 1px solid var(--steel-500); padding: 24px;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); }
+.dlg h2 { margin: 0 0 8px; font: 700 24px/1.2 var(--f-sign); letter-spacing: .04em; text-transform: uppercase; color: var(--safety); }
+.dlg p { margin: 0 0 24px; font: 16px/1.5 var(--f-body); color: var(--fog); }
+.dlg .acts { display: flex; justify-content: flex-end; gap: 8px; }
+.dlg .btn { height: 56px; }
+.btn.destruct { background: var(--safety); border-color: var(--safety); color: var(--void); font-weight: 700; }
+.btn.destruct:focus-visible { outline-color: var(--fog); }
+/* empty state: no file loaded */
+.empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 24px; text-align: center; background: var(--void); }
+.empty h3 { margin: 0; font: 700 24px/1.2 var(--f-sign); letter-spacing: .04em; text-transform: uppercase; color: var(--fog); }
+.empty p { margin: 0 0 16px; max-width: 40ch; font: 16px/1.5 var(--f-body); color: var(--steel-300); }
 .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 24px; color: var(--steel-300); font-size: 15px; }
 .notes h3 { font: 700 15px/1.2 var(--f-sign); letter-spacing: .08em; text-transform: uppercase; color: var(--fog); margin: 0 0 4px; }
 .notes p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   [data-state="hold"] .badge i { animation: none; }
-  .bezel button, .cluster { transition: none; }
+  .bezel button, .cluster, .tip { transition: none; }
 }
 </style>
 
@@ -242,6 +264,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     <div>
       <div class="switch-label" id="stl">Machine state</div>
       <div class="switch" role="group" aria-labelledby="stl">
+        <button type="button" id="s-nofile" data-s="nofile" aria-pressed="false">No file</button>
         <button type="button" id="s-idle" data-s="idle" aria-pressed="false">Idle</button>
         <button type="button" id="s-run" data-s="run" aria-pressed="true">Run</button>
         <button type="button" id="s-hold" data-s="hold" aria-pressed="false">Hold</button>
@@ -263,11 +286,11 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
           </div>
           <div class="sp"></div>
           <span class="conn" role="img" aria-label="Connected"><svg class="i" aria-hidden="true"><use href="#i-wifi"/></svg></span>
-          <button type="button" class="hbtn rst" id="h-rst" aria-label="Soft reset">RST</button>
-          <button type="button" class="hbtn" id="h-theme" aria-label="Toggle theme"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button>
-          <button type="button" class="hbtn" id="h-full" aria-label="Enter fullscreen"><svg class="i" aria-hidden="true"><use href="#i-full"/></svg></button>
-          <button type="button" class="hbtn" id="h-about" aria-label="About"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg></button>
-          <button type="button" class="hbtn" id="h-settings" aria-label="Settings"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></button>
+          <button type="button" class="hbtn rst" id="h-rst" data-confirm="reset">Reset</button>
+          <button type="button" class="hbtn" id="h-theme" aria-label="Switch theme" data-tip="Switch theme"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></button>
+          <button type="button" class="hbtn" id="h-full" aria-label="Enter fullscreen" data-tip="Enter fullscreen"><svg class="i" aria-hidden="true"><use href="#i-full"/></svg></button>
+          <button type="button" class="hbtn" id="h-about" aria-label="Open help" data-tip="Open help"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg></button>
+          <button type="button" class="hbtn" id="h-settings" aria-label="Open settings" data-tip="Open settings"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></button>
         </header>
 
         <div class="main">
@@ -285,21 +308,21 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
               </div>
               <div class="dro">
                 <span class="ax">X</span><button type="button" class="num" id="nx" aria-label="Edit X work position">1070.356</button>
-                <button type="button" class="k" id="zx" data-show="idle alarm" aria-label="Zero X"><svg class="i" aria-hidden="true"><use href="#i-zero"/></svg></button>
-                <button type="button" class="k" id="gx" data-show="idle alarm" aria-label="Go to X zero"><svg class="i" aria-hidden="true"><use href="#i-goto"/></svg>0</button>
-                <button type="button" class="k" id="hx" data-show="idle alarm" aria-label="Home X"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg></button>
+                <button type="button" class="k" id="zx" data-show="idle nofile alarm" aria-label="Zero X">Zero</button>
+                <button type="button" class="k" id="gx" data-show="idle nofile alarm" aria-label="Go to X zero">Go 0</button>
+                <button type="button" class="k" id="hx" data-show="idle nofile alarm" aria-label="Home X">Home</button>
                 <span class="ax">Y</span><button type="button" class="num" id="ny" aria-label="Edit Y work position">430.000</button>
-                <button type="button" class="k" id="zy" data-show="idle alarm" aria-label="Zero Y"><svg class="i" aria-hidden="true"><use href="#i-zero"/></svg></button>
-                <button type="button" class="k" id="gy" data-show="idle alarm" aria-label="Go to Y zero"><svg class="i" aria-hidden="true"><use href="#i-goto"/></svg>0</button>
-                <button type="button" class="k" id="hy" data-show="idle alarm" aria-label="Home Y"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg></button>
+                <button type="button" class="k" id="zy" data-show="idle nofile alarm" aria-label="Zero Y">Zero</button>
+                <button type="button" class="k" id="gy" data-show="idle nofile alarm" aria-label="Go to Y zero">Go 0</button>
+                <button type="button" class="k" id="hy" data-show="idle nofile alarm" aria-label="Home Y">Home</button>
                 <span class="ax">Z</span><button type="button" class="num" id="nz" aria-label="Edit Z work position">-4.000</button>
-                <button type="button" class="k" id="zz" data-show="idle alarm" aria-label="Zero Z"><svg class="i" aria-hidden="true"><use href="#i-zero"/></svg></button>
-                <button type="button" class="k" id="gz" data-show="idle alarm" aria-label="Go to Z zero"><svg class="i" aria-hidden="true"><use href="#i-goto"/></svg>0</button>
-                <button type="button" class="k" id="hz" data-show="idle alarm" aria-label="Home Z"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg></button>
+                <button type="button" class="k" id="zz" data-show="idle nofile alarm" aria-label="Zero Z">Zero</button>
+                <button type="button" class="k" id="gz" data-show="idle nofile alarm" aria-label="Go to Z zero">Go 0</button>
+                <button type="button" class="k" id="hz" data-show="idle nofile alarm" aria-label="Home Z">Home</button>
               </div>
               <div class="big">
-                <button type="button" class="btn" id="bZeroAll" data-show="idle alarm"><svg class="i" aria-hidden="true"><use href="#i-zero"/></svg>Zero all</button>
-                <button type="button" class="btn" id="bHomeAll" data-show="idle alarm"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Home all</button>
+                <button type="button" class="btn" id="bZeroAll" data-show="idle nofile alarm"><svg class="i" aria-hidden="true"><use href="#i-zero"/></svg>Zero all</button>
+                <button type="button" class="btn" id="bHomeAll" data-show="idle nofile alarm"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Home all</button>
                 <button type="button" class="btn abort wide" id="bAbortDro" data-show="run hold"><svg class="i" aria-hidden="true"><use href="#i-stop"/></svg>Abort</button>
               </div>
               <div class="alarm" data-show="alarm" role="alert">
@@ -307,7 +330,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
                   <b><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>Alarm 1 · Hard limit triggered</b>
                   <span>Position is lost. Clear alarm resets the controller, then Home all.</span>
                 </div>
-                <button type="button" class="btn danger" id="bClearAlarm">Clear alarm</button>
+                <button type="button" class="btn danger" id="bClearAlarm" data-confirm="alarm">Clear alarm</button>
               </div>
               <div class="fs">
                 <div><span class="lbl">Feed</span><b class="v" id="feed">1500</b><span class="u">mm/min</span></div>
@@ -322,7 +345,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
                 <button type="button" class="flush" id="j1" aria-pressed="false">1</button>
                 <button type="button" class="flush" id="j10" aria-pressed="true">10</button>
                 <button type="button" class="flush" id="j100" aria-pressed="false">100</button>
-                <button type="button" class="flush" id="jc" aria-pressed="false" aria-label="Continuous jog">Cont</button>
+                <button type="button" class="flush" id="jc" aria-pressed="false" >Continuous</button>
               </div>
               <div class="jogbody" id="jogbody">
                 <div class="cluster">
@@ -331,7 +354,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
                   <span aria-hidden="true"></span>
                   <button type="button" class="jk" id="jZp">Z+</button>
                   <button type="button" class="jk" id="jXm">X−</button>
-                  <button type="button" class="jk stop" id="jStop" aria-label="Stop jog"><i aria-hidden="true"></i></button>
+                  <button type="button" class="jk stop" id="jStop" aria-label="Stop jog" data-tip="Stop jog"><i aria-hidden="true"></i></button>
                   <button type="button" class="jk" id="jXp">X+</button>
                   <span aria-hidden="true"></span>
                   <span aria-hidden="true"></span>
@@ -359,25 +382,30 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
                   <button type="button" class="flush" role="tab" id="t-terminal" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-term"/></svg>Terminal</button>
                   <button type="button" class="flush" role="tab" id="t-plugins" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg>Plugins</button>
                 </div>
-                <button type="button" class="more flush" id="t-more" aria-label="Open router and overrides"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button>
+                <button type="button" class="more flush" id="t-more" aria-label="Open router and overrides" data-tip="Open router and overrides"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button>
               </div>
               <div class="viewer" id="viewer" role="tabpanel" aria-labelledby="t-viewer">
                 <canvas id="cv" role="img" aria-label="Toolpath preview: a 1220 by 610 mm sheet with a carved border, the letters LR4, a pocket and a cut-out profile"></canvas>
-                <div class="vtools">
+                <div class="vtools" data-show="idle run hold alarm">
                   <button type="button" id="v3d" aria-pressed="true">3D</button>
                   <button type="button" id="vfit">Fit</button>
                   <button type="button" id="vopt" aria-haspopup="true">View<svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button>
                 </div>
-                <div class="legend" aria-hidden="true"><span><i class="lr"></i>Rapid</span><span><i class="lc"></i>Cut</span><span><i class="ld"></i>Done</span></div>
+                <div class="empty" data-show="nofile">
+                  <h3>No file loaded</h3>
+                  <p>Open a G-code file to preview its toolpath here and start the job.</p>
+                  <button type="button" class="btn pri" id="bOpenFiles"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>Open files</button>
+                </div>
+                <div class="legend" aria-hidden="true" data-show="idle run hold alarm"><span><i class="lr"></i>Rapid</span><span><i class="lc"></i>Cut</span><span><i class="ld"></i>Done</span></div>
               </div>
               <div class="jobrow">
-                <button type="button" class="btn" id="bFromLine" data-show="idle alarm"><svg class="i" aria-hidden="true"><use href="#i-from"/></svg>From line</button>
+                <button type="button" class="btn" id="bFromLine" data-show="idle alarm"><svg class="i" aria-hidden="true"><use href="#i-from"/></svg>Run from line</button>
                 <button type="button" class="btn pri" id="bStart" data-show="idle alarm"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Start</button>
                 <button type="button" class="btn caution" id="bPause" data-show="run"><svg class="i" aria-hidden="true"><use href="#i-pause"/></svg>Pause</button>
                 <button type="button" class="btn pri" id="bResume" data-show="hold"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Resume</button>
                 <button type="button" class="btn abort" id="bAbort" data-show="run hold"><svg class="i" aria-hidden="true"><use href="#i-stop"/></svg>Abort</button>
               </div>
-              <div class="file"><span>lr4-workshop-sign.nc</span></div>
+              <div class="file" data-show="idle run hold alarm"><span>lr4-workshop-sign.nc</span></div>
             </div></section>
 
             <section class="panel coll" data-show="run hold"><div class="in">
@@ -389,12 +417,24 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
           </div>
         </div>
       </div>
+      <div class="tip" id="tip" role="tooltip" aria-hidden="true"></div>
+      <div class="scrim" id="scrim" hidden>
+        <div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgB">
+          <h2 id="dlgT">Reset controller?</h2>
+          <p id="dlgB">FluidNC restarts and the machine position is lost. Home all before running again.</p>
+          <div class="acts">
+            <button type="button" class="btn" id="dlgCancel">Cancel</button>
+            <button type="button" class="btn destruct" id="dlgOk">Reset controller</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
   <div class="notes">
     <div><h3>One light</h3><p>Chartreuse marks what is live: titles, the axis letters, the selected step, Start and Resume, and the running state. Everything else is fog and steel.</p></div>
-    <div><h3>Safety colours</h3><p>Magenta is for safety, warnings and delete: a solid badge for an alarm, an outlined one for hold. Amber is for ordinary errors. Every state also says its name in words.</p></div>
+    <div><h3>Safety colours</h3><p>Magenta is for safety, warnings and delete: a solid badge for an alarm, an outlined one for hold. Panels sit on the black page; only headers, keys and the viewer take the grey surface. Amber is for ordinary errors. Every state also says its name in words.</p></div>
+    <div><h3>Reset asks first</h3><p>Reset and Clear alarm both restart the controller and lose position, so they ask before acting. Abort stays one tap: stopping a moving machine never waits.</p></div>
     <div><h3>Controls follow the state</h3><p>During a job the axis keys, Zero all and Home all give way to Abort, and jog locks. An alarm shows its reason next to Clear alarm.</p></div>
     <div><h3>Router speed</h3><p>The big figure is the measured RPM. There is no sensor yet, so it shows dashes. “Set” is the S value FluidNC was told to use.</p></div>
     <div><h3>Fonts on the Pi</h3><p>Oswald, Share Tech Mono and Barlow are installed on the Raspberry Pi, so they cost nothing on the Jackpot3's storage.</p></div>
@@ -490,6 +530,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   function fmt(v) { return v.toFixed(3); }
   var S = {
+    nofile:{ badge: 'Idle',  feed: '0',    set: '0',      p: 0,   lock: '' },
     idle:  { badge: 'Idle',  feed: '0',    set: '0',      p: 0,   lock: '' },
     run:   { badge: 'Run',   feed: '1500', set: '18,000', p: .62, lock: 'Jog locked · Run' },
     hold:  { badge: 'Hold',  feed: '0',    set: '18,000', p: .62, lock: 'Jog locked · Hold' },
@@ -506,16 +547,57 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     $('spinset').textContent = s.set;
     $('hpct').textContent = Math.round(s.p * 100) + '%';
     $('hbar').style.width = (s.p * 100) + '%';
-    var locked = k !== 'idle';
+    var locked = k !== 'idle' && k !== 'nofile';
     $('jogbody').classList.toggle('locked', locked);
     $('lockText').textContent = s.lock;
     document.querySelectorAll('.cluster button').forEach(function (b) { b.disabled = locked; });
     $('bStart').disabled = k === 'alarm';
-    document.querySelectorAll('.num').forEach(function (b) { b.disabled = k !== 'idle'; });
+    document.querySelectorAll('.num').forEach(function (b) { b.disabled = locked; });
     document.querySelectorAll('#zx, #zy, #zz, #gx, #gy, #gz, #bZeroAll').forEach(function (b) { b.disabled = k === 'alarm'; });
     document.querySelectorAll('.switch button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.s === k ? 'true' : 'false'); });
-    layoutCanvas(); draw(s.p);
+    layoutCanvas(); if (k === 'nofile') ctx.clearRect(0, 0, cv.width, cv.height); else draw(s.p);
   }
+
+  /* tooltips: keyboard focus, or press and hold for half a second on the touchscreen */
+  var tip = $('tip'), tipT, hideT;
+  function showTip(el) {
+    clearTimeout(hideT); tip.textContent = el.getAttribute('data-tip');
+    var sc = bezel.getBoundingClientRect().width / 1280, r = el.getBoundingClientRect(), b = bezel.getBoundingClientRect();
+    tip.classList.add('on');
+    var x = (r.left - b.left) / sc + r.width / sc / 2 - tip.offsetWidth / 2, y = (r.bottom - b.top) / sc + 8;
+    if (y + tip.offsetHeight > 712) y = (r.top - b.top) / sc - tip.offsetHeight - 8;
+    tip.style.left = Math.max(8, Math.min(1272 - tip.offsetWidth, x)) + 'px'; tip.style.top = y + 'px';
+  }
+  function hideTip(delay) { clearTimeout(tipT); hideT = setTimeout(function () { tip.classList.remove('on'); }, delay || 0); }
+  document.querySelectorAll('[data-tip]').forEach(function (el) {
+    el.addEventListener('focus', function () { if (el.matches(':focus-visible')) showTip(el); });
+    el.addEventListener('blur', function () { hideTip(); });
+    el.addEventListener('pointerdown', function () { tipT = setTimeout(function () { showTip(el); }, 500); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { el.addEventListener(ev, function () { hideTip(1500); }); });
+  });
+
+  /* confirmation for Reset and Clear alarm: names what happens, Cancel has focus, Escape cancels */
+  var scrim = $('scrim'), opener = null;
+  var COPY = {
+    reset: ['Reset controller?', 'FluidNC restarts and the machine position is lost. Home all before running again.'],
+    alarm: ['Clear alarm 1 and reset controller?', 'Clearing a hard-limit alarm restarts FluidNC and the machine position is lost. Home all before running again.']
+  };
+  function openDlg(kind, from) {
+    opener = from; $('dlgT').textContent = COPY[kind][0]; $('dlgB').textContent = COPY[kind][1];
+    scrim.hidden = false; $('dlgCancel').focus();
+  }
+  function closeDlg() { scrim.hidden = true; if (opener) opener.focus(); opener = null; }
+  document.querySelectorAll('[data-confirm]').forEach(function (b) { b.addEventListener('click', function () { openDlg(b.getAttribute('data-confirm'), b); }); });
+  $('dlgCancel').addEventListener('click', closeDlg);
+  $('dlgOk').addEventListener('click', function () { var wasAlarm = bezel.getAttribute('data-state') === 'alarm'; closeDlg(); if (wasAlarm) setState('idle'); });
+  scrim.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { e.preventDefault(); closeDlg(); }
+    if (e.key === 'Tab') { /* keep focus inside the dialog */
+      var a = $('dlgCancel'), z = $('dlgOk');
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
   document.querySelectorAll('.switch button').forEach(function (b) { b.addEventListener('click', function () { setState(b.dataset.s); }); });
   document.querySelectorAll('.steps button').forEach(function (b) { b.addEventListener('click', function () {
     document.querySelectorAll('.steps button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });

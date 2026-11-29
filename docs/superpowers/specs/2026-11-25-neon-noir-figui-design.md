@@ -285,3 +285,21 @@ reports usage. The theme work checks it after each step.
 `docs/neon-noir-figui-sample.html` is a static mock of the 1280×720 screen in all four
 states (Idle, Run, Hold, Alarm), laid out like FigUI's landscape tablet layout. It is a
 picture of the target, not FigUI code.
+
+## UX audit changes (VectorLab skills, 2026-11-29)
+
+An audit against the VectorLab UX skills led to these changes, decided with the owner. The
+settled rules are in `docs/ux-profile-lr4.md`, to be copied to the fork as `.ux-profile.md`.
+
+- Uppercase labels kept as a recorded exception (three words or fewer).
+- Reset (was "RST") and Clear alarm open a confirmation: "Reset controller?" / "Clear alarm 1
+  and reset controller?", Cancel focused, Escape cancels, magenta RESET CONTROLLER. Abort
+  stays one tap. In FigUI this replaces the browser `confirm()` in `src/lib/alarm.ts` and adds
+  one to the header reset.
+- Colour balance: panel bodies on the black canvas; headers, footers, keys on the surface.
+- Per-axis keys show ZERO / GO 0 / HOME as text and are square (52 px). Header icons, the
+  panel-menu chevron and the jog stop get tooltips on focus and on a half-second press.
+- A "No file loaded" state in the viewer with an OPEN FILES button.
+- Labels: "From line" → RUN FROM LINE, "Cont" → CONTINUOUS. Spacing on the 4/8 px grid,
+  12 px type floor, 150 ms transitions. In Alarm the locked jog keys hide behind the lock label.
+
